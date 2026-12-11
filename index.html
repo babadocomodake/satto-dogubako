@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1b"><meta name="apple-mobile-web-app-title" content="さっと道具箱"><meta name="description" content="ルーレット、サイコロ、タイマー、端数つき割り勘。必要なときにすぐ開ける道具箱。"><title>さっと道具箱</title>
+<style>
+:root{color-scheme:dark;--bg:#101b1b;--panel:#192829;--text:#f3f8ed;--muted:#bacbc2;--line:#364848;--mint:#bff581;--dark:#17220f;--round:24px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0,#203a34 0,transparent 53%),var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;min-height:100dvh}main{width:min(100%,660px);margin:auto;padding:clamp(20px,5vw,44px) 18px max(30px,env(safe-area-inset-bottom));}header{margin:8px 0 22px}.tag{display:inline-flex;gap:8px;align-items:center;color:var(--mint);font-size:.76rem;font-weight:800;letter-spacing:.18em}.tag:before{content:"";width:11px;height:11px;border:1px solid;border-radius:3px;transform:rotate(45deg)}h1,h2,p{margin:0}h1{font-size:clamp(2rem,9vw,3.2rem);letter-spacing:-.07em;line-height:1.22;margin:.18em 0}header p,.hint,.detail{color:var(--muted)}button,input,textarea,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:not-allowed;opacity:.54}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:14px}.tab{border:1px solid var(--line);border-radius:16px;display:grid;justify-items:start;gap:7px;min-height:76px;padding:9px 7px;background:#192829;color:var(--text);font-weight:700;font-size:.76rem;text-align:left;white-space:nowrap}.tab .ico{font-size:1.25rem;line-height:1}.tab[aria-pressed="true"]{background:var(--mint);color:var(--dark);border-color:var(--mint)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--round);padding:clamp(17px,4.5vw,27px);box-shadow:0 18px 45px #07101050}.panel[hidden], [hidden]{display:none!important}h2{font-size:1.42rem;letter-spacing:-.045em;line-height:1.28}.hint{font-size:.88rem;margin:.28em 0 1em}.hero{margin:13px auto 12px;text-align:center}.wheel-wrap{position:relative;width:min(66vw,252px);margin:0 auto}.wheel-wrap:before{content:"";position:absolute;top:-2px;left:calc(50% - 10px);border-left:10px solid transparent;border-right:10px solid transparent;border-top:19px solid #fff;z-index:2;filter:drop-shadow(0 2px 2px #0009)}canvas{width:100%;aspect-ratio:1;display:block;border-radius:50%;border:3px solid #f5ffe6;transition:transform 1.15s cubic-bezier(.16,.8,.23,1)}.result{min-height:1.65em;font-size:1.23rem;font-weight:800;overflow-wrap:anywhere;color:var(--mint);margin:8px 0}.primary,.secondary,.chip{min-height:47px;border-radius:13px;padding:9px 13px;font-weight:750;line-height:1.25}.primary{background:var(--mint);color:var(--dark);border:1px solid var(--mint)}.secondary,.chip{background:#233637;color:var(--text);border:1px solid var(--line)}.chip[aria-pressed=true]{background:#3b5830;border-color:var(--mint)}.wide{width:100%}.line{display:flex;gap:8px;flex-wrap:wrap}.line>*{flex:1}.chip{white-space:nowrap}details{margin-top:14px}summary{cursor:pointer;min-height:36px;color:var(--muted);width:max-content}label{display:block;font-size:.88rem;color:var(--muted);margin:8px 0 4px}input,textarea,select{color:var(--text);background:#122021;border:1px solid #50615f;border-radius:11px;padding:9px 11px;min-height:46px;width:100%}textarea{resize:vertical;min-height:86px}.dice{display:flex;gap:8px;min-height:78px;align-items:center;justify-content:center;flex-wrap:wrap}.die{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;width:63px;height:63px;background:#edf3e6;border-radius:13px;box-shadow:0 4px #839584;color:var(--dark);flex:none}.pip.active{width:8px;height:8px;border-radius:100%;background:currentColor;place-self:center}.bounce .die{animation:pop .32s ease-out}@keyframes pop{50%{transform:translateY(-8px) rotate(-9deg)}}.clock{font-size:clamp(3rem,16vw,5rem);font-variant-numeric:tabular-nums;font-weight:800;line-height:1.1;letter-spacing:-.06em;margin:.25em 0;color:var(--mint)}.two{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:end}.check{display:flex;align-items:center;gap:9px;margin:13px 0;color:var(--text);min-height:35px}.check input{width:20px;height:20px;min-height:0;accent-color:var(--mint);margin:0}.receipt{padding:13px 14px;margin-top:13px;border-radius:14px;background:#122020}.receipt ul{margin:0;padding:0;list-style:none}.receipt li,.total{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid #344343;padding:7px 0}.receipt strong{font-variant-numeric:tabular-nums}.total{color:var(--mint);border-bottom:0;font-weight:800}.detail{font-size:.84rem}.error{color:#ffbdb0;font-size:.88rem;font-weight:700;margin:9px 0}footer{color:var(--muted);font-size:.77rem;margin:13px 1px 0}.small-space{margin-top:10px}.preset-bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin:0 0 14px}.preset-bar label{margin:0}.preset-bar select{font-weight:700}@media(min-width:550px){.tab{font-size:.91rem;padding:11px 14px}}@media(prefers-reduced-motion:reduce){canvas{transition:none}.bounce .die{animation:none}}
+</style></head><body><main>
+<header><span class="tag">POCKET TOOLS</span><h1>さっと道具箱</h1><p>必要なときだけ、さっと。</p></header>
+<nav aria-label="道具">
+<button type="button" class="tab" data-tool="roulette" aria-controls="roulette" aria-pressed="true"><span class="ico" aria-hidden="true">◉</span>ルーレット</button>
+<button type="button" class="tab" data-tool="dice" aria-controls="dice" aria-pressed="false"><span class="ico" aria-hidden="true">⚄</span>サイコロ</button>
+<button type="button" class="tab" data-tool="timer" aria-controls="timer" aria-pressed="false"><span class="ico" aria-hidden="true">◴</span>タイマー</button>
+<button type="button" class="tab" data-tool="split" aria-controls="split" aria-pressed="false"><span class="ico" aria-hidden="true">¥</span>割り勘</button>
+</nav>
+<section class="panel" id="roulette" aria-labelledby="rh"><h2 id="rh">ルーレット</h2><p class="hint">保存した候補から選んで、すぐ回せる。</p><div class="preset-bar"><label for="wheelPreset">プリセット</label><select id="wheelPreset"></select></div><div class="hero"><div class="wheel-wrap"><canvas id="wheel" width="500" height="500" aria-hidden="true"></canvas></div><p class="result" id="wheelResult" role="status">何が出るかな？</p></div><button type="button" class="primary wide" id="spin">回す</button>
+<details><summary>プリセットを編集</summary><label for="presetName">プリセット名</label><input id="presetName" maxlength="24" autocomplete="off"><label for="options">候補（1行に1つ、2〜20件）</label><textarea id="options" rows="4"></textarea><p id="optionError" class="error" role="alert" hidden></p><p id="presetStatus" class="detail" role="status"></p><div class="line small-space"><button type="button" id="saveOptions" class="secondary">上書き保存</button><button type="button" id="addPreset" class="secondary">別名で追加</button></div><button type="button" id="deletePreset" class="chip small-space">このプリセットを削除</button></details></section>
+<section class="panel" id="dice" aria-labelledby="dh" hidden><h2 id="dh">サイコロ</h2><p class="hint">6面サイコロ。1〜5個をまとめて振れる。</p><div class="line" id="diceCount" role="group" aria-label="サイコロの個数"></div><div class="hero"><div class="dice" id="faces" aria-hidden="true"></div><p class="result" id="diceResult" role="status">振ってみよう</p></div><button type="button" class="primary wide" id="roll">振る</button></section>
+<section class="panel" id="timer" aria-labelledby="th" hidden><h2 id="th">タイマー</h2><p class="hint">よく使う時間は押すだけで開始。</p><div class="line" id="timerPresets"><button class="chip" type="button" data-sec="30">30秒</button><button class="chip" type="button" data-sec="60">1分</button><button class="chip" type="button" data-sec="180">3分</button></div><div class="hero"><div id="clock" class="clock" role="timer">01:00</div><p class="detail" id="timerState" role="status">待機中</p></div><div class="line"><button class="primary" type="button" id="timerToggle">開始</button><button class="secondary" type="button" id="timerReset">リセット</button></div><details><summary>時間を指定</summary><form id="timerCustom"><div class="two"><div><label for="mins">分</label><input id="mins" type="number" inputmode="numeric" min="0" max="999" value="1" required></div><div><label for="secs">秒</label><input id="secs" type="number" inputmode="numeric" min="0" max="59" value="0" required></div></div><button class="secondary wide small-space" type="submit">この時間で開始</button></form></details></section>
+<section class="panel" id="split" aria-labelledby="sh" hidden><h2 id="sh">端数つき割り勘</h2><p class="hint">払う金額を決めて、合計をぴったり合わせる。</p>
+<form id="splitForm"><div class="two"><div><label for="bill">合計金額（円）</label><input id="bill" inputmode="numeric" autocomplete="off" placeholder="例：10,800" maxlength="13" required></div><div><label for="people">人数</label><input id="people" type="number" inputmode="numeric" min="2" max="30" value="4" required></div></div>
+<label class="check"><input type="checkbox" id="fixedOn">1人分の金額を固定する</label><div id="fixedBox" hidden><label for="fixedAmount">固定する金額（円）</label><input id="fixedAmount" inputmode="numeric" autocomplete="off" maxlength="13" value="2000" disabled required></div>
+<div class="two"><div><label for="unit">そろえる単位</label><select id="unit"><option value="1">1円</option><option value="10">10円</option><option value="100">100円</option><option value="500">500円</option><option value="1000">1,000円</option></select></div><div><label for="remainderMode">端数の扱い</label><select id="remainderMode"><option value="spread">分ける</option><option value="last">1人が負担</option></select></div></div>
+<p class="detail small-space" id="splitHint">単位でそろえ、割り切れない分はできるだけ均等に分けます。</p><button type="submit" class="primary wide small-space">計算する</button><p class="error" id="splitError" role="alert" hidden></p>
+</form><div class="receipt" id="receipt" aria-live="polite" hidden><ul id="payRows"></ul><div class="total"><span>合計</span><strong id="payTotal"></strong></div><p class="detail" id="payNote"></p><button type="button" class="secondary wide small-space" id="copySplit">内訳をコピー</button><p id="copyStatus" role="status" class="detail"></p><textarea id="manualCopy" readonly hidden aria-label="コピー用の割り勘内訳"></textarea></div></section>
+<footer>プリセットはこのブラウザだけに保存。割り勘の金額は保存しません。</footer>
+</main><script>
+"use strict";
+function parseYen(value){const raw=String(value).normalize("NFKC").trim();if(!/^(?:[0-9]+|[0-9]{1,3}(?:[,，][0-9]{3})+)$/.test(raw))return NaN; const n=Number(raw.replace(/[,，]/g,""));return Number.isSafeInteger(n)&&n<=999999999?n:NaN;}
+function splitBill(total, people, fixed, unit, mode){
+  if(!Number.isSafeInteger(total)||total<1||total>999999999)throw Error("合計金額を1〜999,999,999円で入力してください。");
+  if(!Number.isInteger(people)||people<2||people>30)throw Error("人数を2〜30人で入力してください。");
+  if(fixed!==null&&(!Number.isSafeInteger(fixed)||fixed<0||fixed>total))throw Error("固定額を0円〜合計金額の範囲で入力してください。");
+  if(![1,10,100,500,1000].includes(unit)||!["spread","last"].includes(mode))throw Error("端数の設定を選び直してください。");
+  const count=people-Number(fixed!==null), pool=total-(fixed??0);
+  const base=Math.floor(pool/count/unit)*unit, leftover=pool-base*count;
+  const amounts=Array(count).fill(base);
+  if(mode==="last")amounts[count-1]+=leftover;
+  else {const whole=Math.floor(leftover/unit); for(let i=0;i<whole;i++)amounts[i]+=unit;const odd=leftover%unit;if(odd)amounts[whole]+=odd;}
+  return {amounts:fixed===null?amounts:[fixed,...amounts],base,leftover};
+}
+const $=id=>document.getElementById(id), yen=n=>n.toLocaleString("ja-JP")+"円";
+function load(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
+function selectTool(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tool===name;b.setAttribute("aria-pressed",active);$(b.dataset.tool).hidden=!active});}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>selectTool(b.dataset.tool));
+const urlTool=new URLSearchParams(location.search).get("tool");if(["roulette","dice","timer","split"].includes(urlTool))selectTool(urlTool);
+function randomInt(n){const x=new Uint32Array(1);const max=4294967296-4294967296%n;do{crypto.getRandomValues(x)}while(x[0]>=max);return x[0]%n;}
+const defaults=[{id:"dinner",name:"晩ごはん",items:["和食","中華","洋食","カレー"]},{id:"board",name:"ボドゲの先攻",items:["1人目","2人目","3人目","4人目"]}];
+const PRESET_KEY="satto-wheel-presets-v2", textLength=s=>Array.from(s).length;
+const copyPresets=ps=>ps.map(x=>({...x,items:[...x.items]}));
+const validItems=a=>Array.isArray(a)&&a.length>=2&&a.length<=20&&a.every(s=>typeof s==="string"&&s.trim()&&textLength(s)<=40);
+function initialPresets(saved,old){
+  if(saved&&Array.isArray(saved.presets)&&saved.presets.length&&saved.presets.length<=20&&saved.presets.every(p=>p&&typeof p.id==="string"&&p.id&&typeof p.name==="string"&&p.name.trim()&&textLength(p.name)<=24&&validItems(p.items))&&new Set(saved.presets.map(p=>p.id)).size===saved.presets.length){
+    return {presets:copyPresets(saved.presets),active:saved.presets.some(p=>p.id===saved.active)?saved.active:saved.presets[0].id};
+  }
+  const ps=copyPresets(defaults);
+  if(validItems(old))ps[0]={id:"legacy",name:"これまでの候補",items:[...old]};
+  return {presets:ps,active:ps[0].id};
+}
+function editPresets(state,action,name,items){
+ const current=state.presets.find(p=>p.id===state.active);
+ if(!current)throw Error("プリセットを選び直してください。");
+ let ps=copyPresets(state.presets), active=state.active;
+ if(action==="delete"){
+  if(ps.length===1)throw Error("最後の1件は削除できません。");
+  ps=ps.filter(p=>p.id!==active);active=ps[0].id;
+ }else{
+  if(!name||textLength(name)>24)throw Error("プリセット名を1〜24文字で入力してください。");
+  if(!validItems(items))throw Error("候補を2〜20件、1件40文字以内で入力してください。");
+  if(ps.some(p=>p.name===name&&(action==="add"||p.id!==active)))throw Error("同じ名前があるので、別の名前を入力してください。");
+  if(action==="add"){
+   if(ps.length>=20)throw Error("保存できるプリセットは20件までです。");
+   let next=1;while(ps.some(p=>p.id==="preset-"+next))next++;
+   active="preset-"+next;ps.push({id:active,name,items:[...items]});
+  }else ps=ps.map(p=>p.id===active?{...p,name,items:[...items]}:p);
+ }
+ return {presets:ps,active};
+}
+let wheelState=initialPresets(load(PRESET_KEY,null),load("satto-wheel-v1",null)), angle=0,spinning=false;
+const activePreset=()=>wheelState.presets.find(p=>p.id===wheelState.active);
+let options=activePreset().items;
+const wheel=$("wheel"), cx=wheel.getContext("2d"), palette=["#bff581","#6dd5c5","#f4cc75","#c8bcff","#f3a9a3","#81bcff"];
+function drawWheel(){if(!cx)return;const arc=2*Math.PI/options.length;cx.clearRect(0,0,500,500);
+options.forEach((item,i)=>{const start=-Math.PI/2+i*arc;cx.beginPath();cx.moveTo(250,250);cx.arc(250,250,250,start,start+arc);cx.closePath();cx.fillStyle=palette[i%palette.length];cx.fill();cx.strokeStyle="#21362c";cx.lineWidth=2;cx.stroke();cx.save();cx.translate(250,250);cx.rotate(start+arc/2);cx.fillStyle="#162822";cx.font="bold "+(options.length>10?21:27)+"px sans-serif";cx.textAlign="right";cx.textBaseline="middle";cx.fillText(Array.from(item).length>12?Array.from(item).slice(0,11).join("")+"…":item,224,0,163);cx.restore()});
+cx.beginPath();cx.arc(250,250,24,0,2*Math.PI);cx.fillStyle="#172b27";cx.fill(); }
+function setPresetError(message){$("optionError").textContent=message;$("optionError").hidden=!message;}
+function setPresetControls(){["spin","saveOptions","addPreset","wheelPreset"].forEach(k=>$(k).disabled=spinning);$("deletePreset").disabled=spinning||wheelState.presets.length===1;}
+function showPreset(message=""){
+ const current=activePreset(); options=current.items;
+ $("wheelPreset").replaceChildren(...wheelState.presets.map(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;return o;}));
+ $("wheelPreset").value=current.id;$("presetName").value=current.name;$("options").value=options.join("\n");
+ $("presetStatus").textContent=message;setPresetError("");setPresetControls();drawWheel();
+}
+function persistPreset(message){
+ showPreset(save(PRESET_KEY,wheelState)?message:"画面には反映しましたが、このブラウザでは保存できません。");
+ $("wheelResult").textContent="この候補で回せます";
+}
+showPreset();
+$("wheelPreset").onchange=()=>{
+ if(spinning)return;
+ const id=$("wheelPreset").value;if(!wheelState.presets.some(p=>p.id===id))return;
+ const old=activePreset();
+ if(($("presetName").value!==old.name||$("options").value!==old.items.join("\n"))&&!confirm("未保存の変更を破棄して切り替えますか？")){$("wheelPreset").value=old.id;return;}
+ wheelState={...wheelState,active:id};persistPreset("");
+};
+function savePreset(action){
+ if(spinning)return;
+ try{wheelState=editPresets(wheelState,action,$("presetName").value.trim(),$("options").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean));persistPreset(action==="add"?"プリセットを追加しました。":"変更を保存しました。");}catch(e){setPresetError(e.message);}
+}
+$("saveOptions").onclick=()=>savePreset("save");$("addPreset").onclick=()=>savePreset("add");
+$("deletePreset").onclick=()=>{if(spinning||wheelState.presets.length===1||!confirm("「"+activePreset().name+"」を削除しますか？"))return;wheelState=editPresets(wheelState,"delete");persistPreset("プリセットを削除しました。");};
+$("spin").onclick=()=>{if(spinning)return;spinning=true;setPresetControls();$("wheelResult").textContent="回転中…";const i=randomInt(options.length),target=(360-360*(i+.5)/options.length)%360;angle+=1440+(target-angle%360+360)%360;wheel.style.transform="rotate("+angle+"deg)";const finish=()=>{$("wheelResult").textContent=options[i];spinning=false;setPresetControls();};setTimeout(finish,matchMedia("(prefers-reduced-motion: reduce)").matches?0:1180);};
+const maps=[[],[4],[2,6],[2,4,6],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];let diceCount=1;
+function showDice(values){$("faces").replaceChildren(...values.map(n=>{const die=document.createElement("span");die.className="die";for(let i=0;i<9;i++){const pip=document.createElement("i");pip.className=maps[n].includes(i)?"pip active":"pip";die.append(pip)}return die}));}
+for(let n=1;n<=5;n++){const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=n+"個";b.setAttribute("aria-pressed",n===1);b.onclick=()=>{diceCount=n;$("diceCount").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));showDice(Array(n).fill(1));$("diceResult").textContent="振ってみよう"};$("diceCount").append(b)}
+showDice([1]);$("roll").onclick=()=>{const v=Array.from({length:diceCount},()=>randomInt(6)+1);$("faces").classList.remove("bounce");showDice(v);void $("faces").offsetWidth;$("faces").classList.add("bounce");$("diceResult").textContent=v.length===1?v[0]+" が出ました":v.join("・")+" ／ 合計 "+v.reduce((a,b)=>a+b,0);};
+let timerLength=60, remaining=60000, deadline=0,tick=0, audio;
+function unlockSound(){try{const A=window.AudioContext||window.webkitAudioContext;if(A){audio??=new A();if(audio.state==="suspended")audio.resume().catch(()=>{});}}catch{}}
+function ring(){try{if(!audio||audio.state!=="running")return;const start=audio.currentTime;[660,880,990].forEach((hz,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=start+i*.19;o.frequency.value=hz;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.11,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.start(t);o.stop(t+.19);});}catch{}}
+function displayTime(){const seconds=Math.ceil(remaining/1000);$("clock").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");}
+function updateTime(){if(!deadline)return;remaining=Math.max(0,deadline-Date.now());displayTime();if(!remaining){clearInterval(tick);deadline=0;$("timerToggle").textContent="もう一度";$("timerState").textContent="時間です！";ring();}}
+function startTimer(seconds){unlockSound();clearInterval(tick);if(seconds!==undefined){timerLength=seconds;remaining=seconds*1000;}if(!remaining)remaining=timerLength*1000;deadline=Date.now()+remaining;$("timerToggle").textContent="一時停止";$("timerState").textContent="計測中";displayTime();tick=setInterval(updateTime,150);}
+$("timerPresets").querySelectorAll("button").forEach(b=>b.onclick=()=>startTimer(Number(b.dataset.sec)));
+$("timerToggle").onclick=()=>{if(deadline){updateTime();if(!deadline)return;clearInterval(tick);deadline=0;$("timerToggle").textContent="再開";$("timerState").textContent="一時停止中";}else startTimer()};
+$("timerReset").onclick=()=>{clearInterval(tick);deadline=0;remaining=timerLength*1000;displayTime();$("timerToggle").textContent="開始";$("timerState").textContent="待機中";};
+$("timerCustom").onsubmit=e=>{e.preventDefault();const custom=Number($("mins").value)*60+Number($("secs").value);if(custom>0)startTimer(custom);else $("timerState").textContent="1秒以上を指定してください。";};
+document.addEventListener("visibilitychange",updateTime);
+let copyText="";
+$("fixedOn").onchange=()=>{$("fixedBox").hidden=!$("fixedOn").checked;$("fixedAmount").disabled=!$("fixedOn").checked;};
+$("remainderMode").onchange=()=>{$("splitHint").textContent=$("remainderMode").value==="last"?"最後の1人が、単位でそろえた後の残りを負担します。":"単位でそろえ、割り切れない分はできるだけ均等に分けます。";};
+$("splitForm").addEventListener("input",()=>{$("receipt").hidden=true;$("splitError").hidden=true});
+$("splitForm").addEventListener("change",()=>{$("receipt").hidden=true});
+$("splitForm").onsubmit=e=>{e.preventDefault();const total=parseYen($("bill").value),n=Number($("people").value),fixed=$("fixedOn").checked?parseYen($("fixedAmount").value):null,unit=Number($("unit").value),mode=$("remainderMode").value;
+try{const {amounts,leftover}=splitBill(total,n,fixed,unit,mode);const names=amounts.map((_,i)=>(i+1)+"人目"+(fixed!==null&&i===0?"（固定）":mode==="last"&&leftover&&i===n-1?"（端数込み）":""));
+$("payRows").replaceChildren(...amounts.map((amount,i)=>{const row=document.createElement("li"),label=document.createElement("span"),value=document.createElement("strong");label.textContent=names[i];value.textContent=yen(amount);row.append(label,value);return row;}));
+$("payTotal").textContent=yen(amounts.reduce((a,b)=>a+b,0));$("payNote").textContent=mode==="last"&&leftover?"最後の1人に "+yen(leftover)+" の端数を加えました。":unit>1&&leftover?"割り勘の単位で割り切れない分も調整済み。":"";
+copyText=names.map((name,i)=>name+"："+yen(amounts[i])).join("\n")+"\n合計："+yen(total);$("receipt").hidden=false;$("splitError").hidden=true;$("copyStatus").textContent="";$("manualCopy").hidden=true;
+}catch(err){$("receipt").hidden=true;$("splitError").hidden=false;$("splitError").textContent=err.message;}};
+$("copySplit").onclick=async()=>{try{await navigator.clipboard.writeText(copyText);$("copyStatus").textContent="コピーしました。";}catch{const t=$("manualCopy");t.value=copyText;t.hidden=false;t.focus();t.select();$("copyStatus").textContent="表示した内訳を選んでコピーしてください。";}};
+</script></body></html>
